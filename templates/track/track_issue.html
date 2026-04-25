@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Track Issue - TownCare{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0"><i class="fas fa-search"></i> Track Your Issue</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="reference_number" class="form-label">Reference Number</label>
+                            <input type="text" class="form-control" id="reference_number" name="reference_number" 
+                                   placeholder="Enter your reference number (e.g., TWN-20241215-123456)" required>
+                            <small class="text-muted">Enter the reference number you received when reporting the issue</small>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-search"></i> Track Issue
+                        </button>
+                    </form>
+                    
+                    {% if issue %}
+                    <hr>
+                    <div class="mt-4">
+                        <h4>Issue Details</h4>
+                        <div class="card">
+                            <div class="card-body">
+                                <h5>{{ issue.title }}</h5>
+                                <p>{{ issue.description }}</p>
+                                <p><strong>Category:</strong> {{ issue.category_name }}</p>
+                                <p><strong>Status:</strong> 
+                                    <span class="badge bg-{% if issue.status == 'resolved' %}success{% elif issue.status == 'in_progress' %}info{% else %}warning{% endif %}">
+                                        {{ issue.status }}
+                                    </span>
+                                </p>
+                                <p><strong>Reported:</strong> {{ issue.created_at|slice:":10" }}</p>
+                                {% if issue.address %}
+                                <p><strong>Location:</strong> {{ issue.address }}</p>
+                                {% endif %}
+                                <a href="{% url 'issue_detail' issue.reference_number %}" class="btn btn-outline-primary">
+                                    View Full Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

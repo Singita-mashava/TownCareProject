@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Issue Confirmation - TownCare{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card text-center">
+                <div class="card-body py-5">
+                    <div class="mb-4">
+                        <i class="fas fa-check-circle text-success" style="font-size: 80px;"></i>
+                    </div>
+                    <h1 class="display-4 text-success mb-3">Issue Reported Successfully!</h1>
+                    <p class="lead">Thank you for helping improve Drakenstein Municipality.</p>
+                    
+                    <div class="alert alert-info mt-4">
+                        <h4>Your Reference Number:</h4>
+                        <h2 class="text-primary">{{ issue.reference_number }}</h2>
+                    </div>
+                    
+                    <p class="mt-3">Please save this reference number to track your issue status.</p>
+                    
+                    <div class="mt-4">
+                        <a href="{% url 'track_issue' %}" class="btn btn-primary btn-lg mx-2">
+                            <i class="fas fa-search"></i> Track My Issue
+                        </a>
+                        <a href="{% url 'report_issue' %}" class="btn btn-outline-primary btn-lg mx-2">
+                            <i class="fas fa-flag-checkered"></i> Report Another Issue
+                        </a>
+                        <a href="{% url 'home' %}" class="btn btn-outline-secondary btn-lg mx-2">
+                            <i class="fas fa-home"></i> Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-info-circle"></i> What Happens Next?</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 text-center mb-3">
+                            <i class="fas fa-clock fa-3x text-primary mb-2"></i>
+                            <h6>1. Review</h6>
+                            <small>Our team will review your report</small>
+                        </div>
+                        <div class="col-md-4 text-center mb-3">
+                            <i class="fas fa-tasks fa-3x text-primary mb-2"></i>
+                            <h6>2. Assignment</h6>
+                            <small>Issue assigned to relevant department</small>
+                        </div>
+                        <div class="col-md-4 text-center mb-3">
+                            <i class="fas fa-check-circle fa-3x text-primary mb-2"></i>
+                            <h6>3. Resolution</h6>
+                            <small>Issue resolved and marked complete</small>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="text-center">
+                        <i class="fas fa-envelope"></i> <strong>Track your issue anytime</strong> using your reference number: 
+                        <code>{{ issue.reference_number }}</code>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Share/Print options -->
+            <div class="card mt-4">
+                <div class="card-body text-center">
+                    <h6>Save or Share Your Reference Number</h6>
+                    <div class="mt-3">
+                        <button class="btn btn-sm btn-outline-secondary" onclick="copyReference()">
+                            <i class="fas fa-copy"></i> Copy Reference Number
+                        </button>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="window.print()">
+                            <i class="fas fa-print"></i> Print This Page
+                        </button>
+                        <a href="sms:?body=My%20TownCare%20issue%20reference%20number%20is%3A%20{{ issue.reference_number }}" 
+                           class="btn btn-sm btn-outline-success">
+                            <i class="fas fa-sms"></i> Send via SMS
+                        </a>
+                        <a href="mailto:?subject=TownCare%20Issue%20Reference&body=My%20TownCare%20issue%20reference%20number%20is%3A%20{{ issue.reference_number }}" 
+                           class="btn btn-sm btn-outline-info">
+                            <i class="fas fa-envelope"></i> Send via Email
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function copyReference() {
+        const reference = "{{ issue.reference_number }}";
+        navigator.clipboard.writeText(reference).then(function() {
+            alert("Reference number copied to clipboard: " + reference);
+        });
+    }
+</script>
+{% endblock %}

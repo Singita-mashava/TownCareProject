@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - TownCare | Drakenstein Municipality{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section style="background: linear-gradient(135deg, #2c5f2d, #1a3a1a); color: white; padding: 80px 0;">
+    <div class="container text-center">
+        <h1 class="display-4 mb-4">Welcome to TownCare</h1>
+        <p class="lead mb-4">Report and track service delivery issues in Drakenstein Municipality</p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="{% url 'report_issue' %}" class="btn btn-light btn-lg">
+                <i class="fas fa-flag-checkered"></i> Report an Issue
+            </a>
+            <a href="{% url 'track_issue' %}" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-search"></i> Track an Issue
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics -->
+<section class="container my-5">
+    <div class="row text-center">
+        <div class="col-md-3 mb-3">
+            <div class="card p-3">
+                <i class="fas fa-exclamation-triangle fa-3x text-primary mb-3"></i>
+                <h3 class="text-primary">{{ active_issues }}</h3>
+                <p>Active Issues</p>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card p-3">
+                <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                <h3 class="text-success">{{ resolved_issues }}</h3>
+                <p>Resolved Issues</p>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card p-3">
+                <i class="fas fa-chart-line fa-3x text-info mb-3"></i>
+                <h3 class="text-info">{{ total_issues }}</h3>
+                <p>Total Reports</p>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card p-3">
+                <i class="fas fa-clock fa-3x text-warning mb-3"></i>
+                <h3 class="text-warning">48h</h3>
+                <p>Avg Response Time</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="bg-light py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">How to Use TownCare</h2>
+        <div class="row text-center">
+            <div class="col-md-3">
+                <div class="mb-3"><i class="fas fa-flag-checkered fa-3x text-primary"></i></div>
+                <h5>1. Report Issue</h5>
+                <p>Fill out the form with details and location</p>
+            </div>
+            <div class="col-md-3">
+                <div class="mb-3"><i class="fas fa-ticket-alt fa-3x text-primary"></i></div>
+                <h5>2. Get Reference Number</h5>
+                <p>Receive a unique reference number</p>
+            </div>
+            <div class="col-md-3">
+                <div class="mb-3"><i class="fas fa-search fa-3x text-primary"></i></div>
+                <h5>3. Track Progress</h5>
+                <p>Use reference number to check status</p>
+            </div>
+            <div class="col-md-3">
+                <div class="mb-3"><i class="fas fa-check-circle fa-3x text-primary"></i></div>
+                <h5>4. Resolution</h5>
+                <p>Issue resolved and closed</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Recent Issues -->
+<section class="container my-5">
+    <h2 class="text-center mb-4">Recently Reported Issues</h2>
+    <div class="row">
+        {% for issue in recent_issues %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                {% if issue.image %}
+                <img src="{{ MEDIA_URL }}{{ issue.image }}" class="card-img-top" alt="{{ issue.title }}" style="height: 200px; object-fit: cover;">
+                {% else %}
+                <div class="bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <i class="fas fa-image fa-3x text-muted"></i>
+                </div>
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ issue.title }}</h5>
+                    <p class="card-text">{{ issue.description|truncatewords:20 }}</p>
+                    <span class="badge bg-{% if issue.status == 'resolved' %}success{% elif issue.status == 'in_progress' %}info{% else %}warning{% endif %}">
+                        {{ issue.get_status_display|default:issue.status }}
+                    </span>
+                </div>
+                <div class="card-footer">
+                    <a href="{% url 'issue_detail' issue.reference_number %}" class="btn btn-primary btn-sm w-100">View Details</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center">
+            <p>No issues reported yet. Be the first to report!</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

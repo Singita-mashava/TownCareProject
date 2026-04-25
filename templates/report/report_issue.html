@@ -1,0 +1,256 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Report Issue - TownCare{% endblock %}
+
+{% block extra_css %}
+<style>
+    #map {
+        height: 300px;
+        border-radius: 10px;
+        margin-top: 10px;
+    }
+    .recording-active {
+        animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+        0% { opacity: 1; }
+        50% { opacity: 0.5; }
+        100% { opacity: 1; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0"><i class="fas fa-flag-checkered"></i> Report an Issue</h3>
+                    <p class="mb-0 small">Fill out the form below to report a service delivery issue</p>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data" id="reportForm">
+                        {% csrf_token %}
+                        
+                        <!-- Category -->
+                        <div class="mb-3">
+                            <label for="category" class="form-label">Issue Category *</label>
+                            <select class="form-select" id="category" name="category" required>
+                                <option value="">Select a category</option>
+                                {% for cat in categories %}
+                                <option value="{{ cat.id }}">{{ cat.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        
+                        <!-- Title -->
+                        <div class="mb-3">
+                            <label for="title" class="form-label">Issue Title *</label>
+                            <input type="text" class="form-control" id="title" name="title" required placeholder="e.g., Pothole on Main Street">
+                        </div>
+                        
+                        <!-- Description -->
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Detailed Description *</label>
+                            <textarea class="form-control" id="description" name="description" rows="5" required placeholder="Please provide detailed information about the issue..."></textarea>
+                        </div>
+                        
+                        <!-- Priority -->
+                        <div class="mb-3">
+                            <label class="form-label">Priority Level *</label>
+                            <div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="priority" id="low" value="low">
+                                    <label class="form-check-label" for="low">Low</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="priority" id="medium" value="medium" checked>
+                                    <label class="form-check-label" for="medium">Medium</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="priority" id="high" value="high">
+                                    <label class="form-check-label" for="high">High</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="priority" id="urgent" value="urgent">
+                                    <label class="form-check-label" for="urgent">Urgent</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Location -->
+                        <div class="mb-3">
+                            <label class="form-label">Location *</label>
+                            <button type="button" class="btn btn-sm btn-outline-primary mb-2" onclick="getLocation()">
+                                <i class="fas fa-location-dot"></i> Get My Current Location
+                            </button>
+                            <input type="hidden" id="latitude" name="latitude">
+                            <input type="hidden" id="longitude" name="longitude">
+                            <input type="text" class="form-control" id="address" name="address" placeholder="Or enter address manually">
+                            <div id="map"></div>
+                        </div>
+                        
+                        <!-- Photo Upload -->
+                        <div class="mb-3">
+                            <label for="image" class="form-label">Upload Photo</label>
+                            <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                            <small class="text-muted">Upload a photo of the issue (optional)</small>
+                        </div>
+                        
+                        <!-- Voice Recording -->
+                        <div class="mb-3">
+                            <label class="form-label">Voice Recording</label>
+                            <div>
+                                <button type="button" class="btn btn-danger" id="startRecordBtn">
+                                    <i class="fas fa-microphone"></i> Start Recording
+                                </button>
+                                <button type="button" class="btn btn-secondary" id="stopRecordBtn" disabled>
+                                    <i class="fas fa-stop"></i> Stop Recording
+                                </button>
+                            </div>
+                            <input type="hidden" id="voice_recording" name="voice_recording">
+                            <div id="recordingStatus" class="mt-2"></div>
+                            <small class="text-muted">Record a voice description of the issue (optional)</small>
+                        </div>
+                        
+                        <!-- Contact Information (Optional) -->
+                        <div class="card bg-light mb-3">
+                            <div class="card-body">
+                                <h6><i class="fas fa-address-card"></i> Contact Information (Optional)</h6>
+                                <p class="small text-muted">Provide contact details if you want to receive updates</p>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-2">
+                                        <input type="text" class="form-control" name="contact_name" placeholder="Your Name">
+                                    </div>
+                                    <div class="col-md-6 mb-2">
+                                        <input type="email" class="form-control" name="contact_email" placeholder="Email Address">
+                                    </div>
+                                    <div class="col-md-12">
+                                        <input type="tel" class="form-control" name="contact_phone" placeholder="Phone Number">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-paper-plane"></i> Submit Report
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    let map;
+    let marker;
+    let mediaRecorder;
+    let audioChunks = [];
+    
+    // Initialize map
+    function initMap(lat, lng) {
+        if (map) {
+            map.setView([lat, lng], 15);
+            if (marker) {
+                marker.setLatLng([lat, lng]);
+            } else {
+                marker = L.marker([lat, lng]).addTo(map);
+            }
+        } else {
+            map = L.map('map').setView([lat, lng], 15);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+            marker = L.marker([lat, lng]).addTo(map);
+            map.on('click', function(e) {
+                marker.setLatLng(e.latlng);
+                document.getElementById('latitude').value = e.latlng.lat;
+                document.getElementById('longitude').value = e.latlng.lng;
+                reverseGeocode(e.latlng.lat, e.latlng.lng);
+            });
+        }
+    }
+    
+    // Get current location
+    function getLocation() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(function(position) {
+                const lat = position.coords.latitude;
+                const lng = position.coords.longitude;
+                document.getElementById('latitude').value = lat;
+                document.getElementById('longitude').value = lng;
+                initMap(lat, lng);
+                reverseGeocode(lat, lng);
+            });
+        }
+    }
+    
+    // Reverse geocoding
+    function reverseGeocode(lat, lng) {
+        fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.display_name) {
+                    document.getElementById('address').value = data.display_name;
+                }
+            });
+    }
+    
+    // Voice recording
+    const startBtn = document.getElementById('startRecordBtn');
+    const stopBtn = document.getElementById('stopRecordBtn');
+    const statusDiv = document.getElementById('recordingStatus');
+    
+    startBtn.addEventListener('click', async () => {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaRecorder = new MediaRecorder(stream);
+        audioChunks = [];
+        
+        mediaRecorder.ondataavailable = event => {
+            audioChunks.push(event.data);
+        };
+        
+        mediaRecorder.onstop = () => {
+            const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+            const formData = new FormData();
+            formData.append('audio', audioBlob);
+            
+            fetch("{% url 'save_voice_recording' %}", {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('voice_recording').value = data.filename;
+                    statusDiv.innerHTML = '<div class="alert alert-success">✓ Recording saved successfully!</div>';
+                }
+            });
+        };
+        
+        mediaRecorder.start();
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+        startBtn.classList.add('recording-active');
+        statusDiv.innerHTML = '<div class="alert alert-info">🔴 Recording in progress...</div>';
+    });
+    
+    stopBtn.addEventListener('click', () => {
+        mediaRecorder.stop();
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+        startBtn.classList.remove('recording-active');
+        setTimeout(() => {
+            statusDiv.innerHTML = '';
+        }, 3000);
+    });
+</script>
+{% endblock %}

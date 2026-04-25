@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ notice.title }} - TownCare{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'noticeboard' %}">Noticeboard</a></li>
+                    <li class="breadcrumb-item active">{{ notice.title|truncatewords:5 }}</li>
+                </ol>
+            </nav>
+
+            <div class="card">
+                <div class="card-body">
+                    {% if notice.is_urgent %}
+                    <div class="alert alert-danger mb-3">
+                        <i class="fas fa-exclamation-triangle"></i> URGENT NOTICE
+                    </div>
+                    {% endif %}
+                    
+                    <h1 class="card-title h2 mb-3">{{ notice.title }}</h1>
+                    
+                    <div class="text-muted mb-4">
+                        <i class="fas fa-calendar"></i> Posted on {{ notice.created_at|slice:":10" }}<br>
+                        {% if notice.location %}
+                        <i class="fas fa-map-marker-alt"></i> Location: {{ notice.location }}
+                        {% endif %}
+                    </div>
+                    
+                    <div class="card-text">
+                        {{ notice.content|linebreaks }}
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="{% url 'noticeboard' %}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Noticeboard
+                    </a>
+                </div>
+            </div>
+
+            {% if related_notices %}
+            <div class="mt-4">
+                <h4>Related Notices</h4>
+                <div class="row">
+                    {% for related in related_notices %}
+                    <div class="col-md-6 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6 class="card-title">{{ related.title }}</h6>
+                                <p class="card-text small">{{ related.content|truncatewords:15 }}</p>
+                                <a href="{% url 'notice_detail' related.id %}" class="btn btn-sm btn-outline-primary">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,191 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us - TownCare | Drakenstein Municipality{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 mb-3">Contact Us</h1>
+        <p class="lead">We're here to help! Reach out to us with any questions or concerns.</p>
+    </div>
+
+    <div class="row">
+        <!-- Contact Form -->
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="fas fa-envelope"></i> Send us a Message</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Your Name *</label>
+                            <input type="text" class="form-control" id="name" name="name" required placeholder="Enter your full name">
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address *</label>
+                            <input type="email" class="form-control" id="email" name="email" required placeholder="your@email.com">
+                        </div>
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Subject *</label>
+                            <select class="form-select" id="subject" name="subject" required>
+                                <option value="">Select a subject</option>
+                                <option value="General Inquiry">General Inquiry</option>
+                                <option value="Technical Issue">Technical Issue</option>
+                                <option value="Report Problem">Report Problem with Platform</option>
+                                <option value="Feedback">Feedback or Suggestion</option>
+                                <option value="Partnership">Partnership Opportunity</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Message *</label>
+                            <textarea class="form-control" id="message" name="message" rows="5" required placeholder="Please provide detailed information..."></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="copy" name="copy">
+                                <label class="form-check-label" for="copy">
+                                    Send me a copy of this message
+                                </label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="col-lg-6 mb-4">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0"><i class="fas fa-address-card"></i> Contact Information</h4>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <h5><i class="fas fa-map-marker-alt text-danger"></i> Physical Address</h5>
+                        <p>
+                            Drakenstein Municipality<br>
+                            Main Road<br>
+                            Paarl, 7646<br>
+                            Western Cape, South Africa
+                        </p>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5><i class="fas fa-phone text-primary"></i> Phone Numbers</h5>
+                        <p>
+                            <strong>General Enquiries:</strong> <a href="tel:0860123456">0860 123 456</a><br>
+                            <strong>Emergency:</strong> <a href="tel:10111">10111</a><br>
+                            <strong>Fire Department:</strong> <a href="tel:10177">10177</a><br>
+                            <strong>Ambulance:</strong> <a href="tel:10177">10177</a>
+                        </p>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5><i class="fas fa-envelope text-info"></i> Email Addresses</h5>
+                        <p>
+                            <strong>General Support:</strong> <a href="mailto:help@towncare.gov.za">help@towncare.gov.za</a><br>
+                            <strong>Technical Issues:</strong> <a href="mailto:tech@towncare.gov.za">tech@towncare.gov.za</a><br>
+                            <strong>Feedback:</strong> <a href="mailto:feedback@towncare.gov.za">feedback@towncare.gov.za</a>
+                        </p>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5><i class="fas fa-clock text-warning"></i> Office Hours</h5>
+                        <p>
+                            Monday - Friday: 8:00 AM - 4:30 PM<br>
+                            Saturday: 9:00 AM - 12:00 PM<br>
+                            Sunday: Closed<br>
+                            <small class="text-muted">Public holidays: Closed</small>
+                        </p>
+                    </div>
+
+                    <div>
+                        <h5><i class="fas fa-share-alt text-success"></i> Social Media</h5>
+                        <div class="mt-2">
+                            <a href="#" class="btn btn-outline-primary btn-sm me-2">
+                                <i class="fab fa-facebook-f"></i> Facebook
+                            </a>
+                            <a href="#" class="btn btn-outline-info btn-sm me-2">
+                                <i class="fab fa-twitter"></i> Twitter
+                            </a>
+                            <a href="#" class="btn btn-outline-danger btn-sm me-2">
+                                <i class="fab fa-instagram"></i> Instagram
+                            </a>
+                            <a href="#" class="btn btn-outline-success btn-sm">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Preview -->
+    <div class="card mt-4">
+        <div class="card-header bg-secondary text-white">
+            <h4 class="mb-0"><i class="fas fa-question-circle"></i> Frequently Asked Questions</h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <h6><i class="fas fa-question text-primary"></i> Do I need to create an account?</h6>
+                        <p>No! TownCare works without any registration. Just report your issue and get a reference number.</p>
+                    </div>
+                    <div class="mb-3">
+                        <h6><i class="fas fa-question text-primary"></i> How do I track my issue?</h6>
+                        <p>Use the reference number you received when reporting. Enter it on the Track Issue page.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <h6><i class="fas fa-question text-primary"></i> Is my information private?</h6>
+                        <p>Yes! Contact information is optional and only used for updates. We never share your data.</p>
+                    </div>
+                    <div class="mb-3">
+                        <h6><i class="fas fa-question text-primary"></i> How long until my issue is resolved?</h6>
+                        <p>Resolution time varies by issue type. You can track progress online anytime.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-3">
+                <a href="{% url 'noticeboard' %}" class="btn btn-link">View more FAQs →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Map Section -->
+    <div class="card mt-4">
+        <div class="card-header bg-info text-white">
+            <h4 class="mb-0"><i class="fas fa-map"></i> Find Us</h4>
+        </div>
+        <div class="card-body p-0">
+            <div id="map" style="height: 400px; border-radius: 0 0 10px 10px;"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Initialize map (if Leaflet is available)
+    document.addEventListener('DOMContentLoaded', function() {
+        if (typeof L !== 'undefined') {
+            var map = L.map('map').setView([-33.7567, 18.9621], 13);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+            L.marker([-33.7567, 18.9621]).addTo(map)
+                .bindPopup('<strong>Drakenstein Municipality</strong><br>Main Road, Paarl')
+                .openPopup();
+        } else {
+            document.getElementById('map').innerHTML = '<div class="text-center p-5">Map will load here. Please check your internet connection.</div>';
+        }
+    });
+</script>
+{% endblock %}

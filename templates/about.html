@@ -1,0 +1,253 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - TownCare | Drakenstein Municipality{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Hero Section -->
+    <div class="text-center mb-5">
+        <h1 class="display-4 mb-3">About TownCare</h1>
+        <p class="lead">Empowering residents to report and track service delivery issues in Drakenstein Municipality</p>
+    </div>
+
+    <!-- Mission and Vision -->
+    <div class="row mb-5">
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-bullseye fa-3x text-primary mb-3"></i>
+                    <h3>Our Mission</h3>
+                    <p>To provide a transparent, efficient, and accessible platform that bridges the gap between Drakenstein residents and municipal services, ensuring every service delivery issue is reported, tracked, and resolved promptly.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-eye fa-3x text-primary mb-3"></i>
+                    <h3>Our Vision</h3>
+                    <p>A clean, safe, and well-maintained Drakenstein where every resident has a voice and every issue is addressed with urgency and care.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- What is TownCare -->
+    <div class="card mb-5">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0"><i class="fas fa-question-circle"></i> What is TownCare?</h3>
+        </div>
+        <div class="card-body">
+            <p>TownCare is a community-driven platform developed for the residents of Drakenstein Municipality. It allows citizens to:</p>
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check-circle text-success"></i> Report service delivery issues instantly</li>
+                        <li><i class="fas fa-check-circle text-success"></i> Track issue progress with reference numbers</li>
+                        <li><i class="fas fa-check-circle text-success"></i> Upload photos and voice recordings</li>
+                        <li><i class="fas fa-check-circle text-success"></i> View municipal announcements and alerts</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check-circle text-success"></i> Comment and discuss issues with others</li>
+                        <li><i class="fas fa-check-circle text-success"></i> No registration or login required</li>
+                        <li><i class="fas fa-check-circle text-success"></i> Completely free for all residents</li>
+                        <li><i class="fas fa-check-circle text-success"></i> Accessible on any device</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why Choose TownCare -->
+    <h2 class="text-center mb-4">Why Choose TownCare?</h2>
+    <div class="row mb-5">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-user-friends fa-3x text-primary mb-3"></i>
+                    <h5>No Registration Required</h5>
+                    <p class="text-muted">Report issues instantly without creating an account or remembering passwords.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-map-marker-alt fa-3x text-primary mb-3"></i>
+                    <h5>Auto Location Detection</h5>
+                    <p class="text-muted">Our system automatically detects your location for accurate reporting.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-image fa-3x text-primary mb-3"></i>
+                    <h5>Photo & Voice Support</h5>
+                    <p class="text-muted">Upload photos or record voice notes to describe your issue better.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-search fa-3x text-primary mb-3"></i>
+                    <h5>Easy Tracking</h5>
+                    <p class="text-muted">Use your unique reference number to check issue status anytime.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-bullhorn fa-3x text-primary mb-3"></i>
+                    <h5>Real-time Notices</h5>
+                    <p class="text-muted">Stay informed about outages, road closures, and community events.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="fas fa-universal-access fa-3x text-primary mb-3"></i>
+                    <h5>Accessibility Features</h5>
+                    <p class="text-muted">High contrast mode, large text, and screen reader support for all users.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="bg-light p-4 rounded mb-5">
+        <h2 class="text-center mb-4">Our Impact So Far</h2>
+        <div class="row text-center">
+            <div class="col-md-3 mb-3">
+                <div class="stat-number display-4 text-primary">{{ total_issues|default:"0" }}</div>
+                <p>Issues Reported</p>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stat-number display-4 text-success">{{ resolved_issues|default:"0" }}</div>
+                <p>Issues Resolved</p>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stat-number display-4 text-info">50K+</div>
+                <p>Residents Served</p>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stat-number display-4 text-warning">48h</div>
+                <p>Avg Response Time</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <h2 class="text-center mb-4">How TownCare Works</h2>
+    <div class="row mb-5">
+        <div class="col-md-3 text-center mb-3">
+            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px;">
+                <span class="h2 mb-0">1</span>
+            </div>
+            <h5>Report Issue</h5>
+            <p class="small">Fill out the simple form with details, photo, and location</p>
+        </div>
+        <div class="col-md-3 text-center mb-3">
+            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px;">
+                <span class="h2 mb-0">2</span>
+            </div>
+            <h5>Get Reference</h5>
+            <p class="small">Receive a unique reference number for your issue</p>
+        </div>
+        <div class="col-md-3 text-center mb-3">
+            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px;">
+                <span class="h2 mb-0">3</span>
+            </div>
+            <h5>Track Progress</h5>
+            <p class="small">Use reference number to check status anytime</p>
+        </div>
+        <div class="col-md-3 text-center mb-3">
+            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px;">
+                <span class="h2 mb-0">4</span>
+            </div>
+            <h5>Resolution</h5>
+            <p class="small">Issue resolved and marked as complete</p>
+        </div>
+    </div>
+
+    <!-- Service Areas -->
+    <div class="card mb-5">
+        <div class="card-header bg-success text-white">
+            <h3 class="mb-0"><i class="fas fa-map-marked-alt"></i> Areas We Serve</h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <ul>
+                        <li>Paarl Central</li>
+                        <li>Paarl East</li>
+                        <li>Paarl North</li>
+                        <li>Wellington</li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <ul>
+                        <li>Mbekweni</li>
+                        <li>Groenheuwel</li>
+                        <li>Simondium</li>
+                        <li>Gouda</li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <ul>
+                        <li>Saron</li>
+                        <li>Prince Alfred Hamlet</li>
+                        <li>Riebeek West</li>
+                        <li>Riebeek Kasteel</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Partners -->
+    <div class="text-center">
+        <h3 class="mb-4">Our Partners</h3>
+        <div class="row align-items-center">
+            <div class="col-md-3 col-6 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <i class="fas fa-city fa-2x text-primary"></i>
+                        <p class="mb-0 mt-2">Drakenstein Municipality</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <i class="fas fa-bolt fa-2x text-warning"></i>
+                        <p class="mb-0 mt-2">Eskom</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <i class="fas fa-tint fa-2x text-info"></i>
+                        <p class="mb-0 mt-2">Water & Sanitation</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <i class="fas fa-road fa-2x text-secondary"></i>
+                        <p class="mb-0 mt-2">Roads Department</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

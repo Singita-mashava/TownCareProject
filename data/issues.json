@@ -1,0 +1,71 @@
+{
+  "TWN-20260425-285707": {
+    "reference_number": "TWN-20260425-285707",
+    "title": "light not working",
+    "description": "jjj",
+    "category": "2",
+    "category_name": "Street Lighting",
+    "latitude": "-28.7378",
+    "longitude": "24.7662",
+    "address": "De Beers Road, Albertynshof, Sol Plaatje Ward 20, Sol Plaatje Local Municipality, Frances Baard District Municipality, Northern Cape, 8301, South Africa",
+    "priority": "low",
+    "contact_name": "Singita Mashava",
+    "contact_email": "202321527@spu.ac.za",
+    "contact_phone": "0682591074",
+    "image": "issues\\issue_20260425_165222.jpg",
+    "voice_recording": null,
+    "status": "pending",
+    "created_at": "2026-04-25T16:52:22.597743",
+    "updated_at": "2026-04-25T16:52:22.597752",
+    "updates": [],
+    "comments": []
+  },
+  "TWN-20260425-747281": {
+    "reference_number": "TWN-20260425-747281",
+    "title": "light not working",
+    "description": "jjj",
+    "category": "2",
+    "category_name": "Street Lighting",
+    "latitude": "-28.7378",
+    "longitude": "24.7662",
+    "address": "De Beers Road, Albertynshof, Sol Plaatje Ward 20, Sol Plaatje Local Municipality, Frances Baard District Municipality, Northern Cape, 8301, South Africa",
+    "priority": "low",
+    "contact_name": "Singita Mashava",
+    "contact_email": "202321527@spu.ac.za",
+    "contact_phone": "0682591074",
+    "image": "issues\\issue_20260425_165703.jpg",
+    "voice_recording": null,
+    "status": "pending",
+    "created_at": "2026-04-25T16:57:03.630720",
+    "updated_at": "2026-04-25T17:05:11.287921",
+    "updates": [],
+    "comments": [
+      {
+        "commenter_name": "",
+        "comment": "fsd",
+        "created_at": "2026-04-25T17:05:11.287912"
+      }
+    ]
+  },
+  "TWN-20260425-119818": {
+    "reference_number": "TWN-20260425-119818",
+    "title": "hk",
+    "description": "jnnnjnjj",
+    "category": "4",
+    "category_name": "Sewage Issues",
+    "latitude": "-28.7378",
+    "longitude": "24.7662",
+    "address": "De Beers Road, Albertynshof, Sol Plaatje Ward 20, Sol Plaatje Local Municipality, Frances Baard District Municipality, Northern Cape, 8301, South Africa",
+    "priority": "low",
+    "contact_name": "Singita Mashava",
+    "contact_email": "202321527@spu.ac.za",
+    "contact_phone": "0682591074",
+    "image": "issues\\issue_20260425_172230.jpg",
+    "voice_recording": null,
+    "status": "pending",
+    "created_at": "2026-04-25T17:22:30.998007",
+    "updated_at": "2026-04-25T17:22:30.998023",
+    "updates": [],
+    "comments": []
+  }
+}
